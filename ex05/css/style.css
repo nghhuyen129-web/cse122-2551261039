@@ -1,0 +1,72 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Times New Roman", Times, serif;
+    background-color: #ffffff;
+    color: #111111;
+    margin: 0;
+    padding: 30px 20px;
+}
+
+.page-wrapper {
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.site-title {
+    text-align: center;
+    color: #b81d58;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 0 0 24px 0;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.sidebar-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+.section-heading {
+    display: inline-block;
+    background-color: #f4b6cc;
+    color: #9e1146;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 2px 8px;
+    margin: 10px 0 10px 0;
+}
+
+.main-content .section-heading:first-child {
+    margin-top: 0;
+}
+
+.list-square {
+    list-style-type: square;
+    margin: 6px 0 18px 20px;
+    padding: 0;
+    line-height: 1.7;
+    font-size: 15px;
+}
+.list-circle {
+    list-style-type: circle;
+    margin: 6px 0 22px 20px;
+    padding: 0;
+    line-height: 1.7;
+    font-size: 15px;
+}
+.copyright {
+    text-align: right;
+    color: #1a237e;
+    text-decoration: underline;
+    font-size: 15px;
+    margin-top: 12px;
+}
