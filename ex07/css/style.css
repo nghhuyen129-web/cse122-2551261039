@@ -17,8 +17,6 @@ body {
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
     overflow: hidden;
 }
-
-/* Banner đầu trang */
 .promo-header {
     background-color: #b80d48;
     color: #ffffff;
@@ -37,8 +35,6 @@ body {
     font-weight: bold;
     letter-spacing: 0.3px;
 }
-
-/* Bố cục 2 cột có đường phân cách dọc */
 .promo-body {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -78,8 +74,6 @@ body {
 .info-list li {
     margin-bottom: 4px;
 }
-
-/* Cột phải: nội dung trên và ảnh minh họa sản phẩm */
 .product-showcase {
     margin-top: 14px;
     text-align: center;
