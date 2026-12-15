@@ -25,8 +25,6 @@ function capNhat() {
 
   const giayChuc = Math.floor(giay / 10);
   const giayDonVi = giay % 10;
-
-  // Cập nhật đường dẫn ảnh tương ứng 00.gif ... 09.gif
   document.getElementById("gio-chuc").src = layTenAnhSo(gioChuc);
   document.getElementById("gio-don-vi").src = layTenAnhSo(gioDonVi);
 
