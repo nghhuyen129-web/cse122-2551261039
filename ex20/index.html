@@ -1,1 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phòng thí nghiệm hiệu ứng ảnh - Bài 20</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
 
+  <!-- Bộ lọc SVG tạo hiệu ứng gợn sóng (Wave) -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true">
+    <defs>
+      <filter id="song">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.02 0.08"
+          numOctaves="2"
+          result="noise"
+        />
+        <feDisplacementMap
+          in="SourceGraphic"
+          in2="noise"
+          scale="12"
+          xChannelSelector="R"
+          yChannelSelector="G"
+        />
+      </filter>
+    </defs>
+  </svg>
+
+  <main class="phong-thi-nghiem">
+    <!-- Khung trưng bày ảnh ở giữa -->
+    <section class="khung-anh">
+      <div class="vung-anh">
+        <img id="anh-hoa-hong" src="images/hoahong.gif" alt="Hoa hồng" class="anh-hieu-ung eff-gray">
+      </div>
+      <p class="chu-nghe-thuat">Special For You</p>
+    </section>
+
+    <!-- Thanh điều khiển 13 nút hiệu ứng -->
+    <div class="thanh-nut" role="group" aria-label="Chọn hiệu ứng ảnh">
+      <button type="button" class="nut active" data-effect="eff-gray">Gray</button>
+      <button type="button" class="nut" data-effect="eff-xray">Xray</button>
+      <button type="button" class="nut" data-effect="eff-invert">Invert</button>
+      <button type="button" class="nut" data-effect="eff-fliph">FlipH</button>
+      <button type="button" class="nut" data-effect="eff-flipv">FlipV</button>
+      <button type="button" class="nut" data-effect="eff-glow">Glow</button>
+      <button type="button" class="nut" data-effect="eff-shadow">Shadow</button>
+      <button type="button" class="nut" data-effect="eff-bold-shadow">Bold Shadow</button>
+      <button type="button" class="nut" data-effect="eff-dropshadow">DropShadow</button>
+      <button type="button" class="nut" data-effect="eff-blur">Blur</button>
+      <button type="button" class="nut" data-effect="eff-wave">Wave</button>
+      <button type="button" class="nut" data-effect="eff-mask">Mask</button>
+      <button type="button" class="nut" data-effect="eff-alpha">Alpha</button>
+    </div>
+  </main>
+
+  <script>
+    const anhHoaHong = document.getElementById("anh-hoa-hong");
+    const cacNut = document.querySelectorAll(".thanh-nut .nut");
+
+    cacNut.forEach(function (nut) {
+      nut.addEventListener("click", function () {
+        // Cập nhật trạng thái nút đang chọn (sáng màu xanh #0d6efd)
+        cacNut.forEach(function (item) {
+          item.classList.remove("active");
+        });
+        nut.classList.add("active");
+
+        // Áp dụng class hiệu ứng tương ứng lên ảnh
+        const tenHieuUng = nut.getAttribute("data-effect");
+        anhHoaHong.className = "anh-hieu-ung " + tenHieuUng;
+      });
+    });
+  </script>
+
+</body>
+</html>
