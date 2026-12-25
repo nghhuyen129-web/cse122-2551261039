@@ -9,7 +9,7 @@ body {
   background-color: #fffef9;
   color: #222222;
   line-height: 1.65;
-  padding: 36px 16px;
+  padding: 36px, 16px;
 }
 
 .layout {
