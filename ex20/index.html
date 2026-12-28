@@ -1,83 +1,78 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Phòng thí nghiệm hiệu ứng ảnh - Bài 20</title>
-  <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 20 - CSS3 &amp; SVG Filter Lab</title>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <main class="lab-wrapper">
+    <!-- Bộ lọc SVG cho hiệu ứng Wave -->
+    <svg class="svg-filters" aria-hidden="true" width="0" height="0">
+      <defs>
+        <filter id="song" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence
+            type="turbulence"
+            baseFrequency="0.015 0.05"
+            numOctaves="2"
+            seed="3"
+            result="turbulence"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="turbulence"
+            scale="14"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+      </defs>
+    </svg>
 
-  <!-- Bộ lọc SVG tạo hiệu ứng gợn sóng (Wave) -->
-  <svg class="svg-defs" width="0" height="0" aria-hidden="true">
-    <defs>
-      <filter id="song">
-        <feTurbulence
-          type="fractalNoise"
-          baseFrequency="0.02 0.08"
-          numOctaves="2"
-          result="noise"
+    <section class="khung-anh" aria-label="Khung trưng bày hiệu ứng ảnh">
+      <div class="anh-container">
+        <img
+          id="anh-mau"
+          class="anh-hieu-ung effect-gray"
+          src="images/hoahong.gif"
+          alt="Hoa hồng"
         />
-        <feDisplacementMap
-          in="SourceGraphic"
-          in2="noise"
-          scale="12"
-          xChannelSelector="R"
-          yChannelSelector="G"
-        />
-      </filter>
-    </defs>
-  </svg>
-
-  <main class="phong-thi-nghiem">
-    <!-- Khung trưng bày ảnh ở giữa -->
-    <section class="khung-anh">
-      <div class="vung-anh">
-        <img id="anh-hoa-hong" src="images/hoahong.gif" alt="Hoa hồng" class="anh-hieu-ung eff-gray">
+        <p class="caption-text">Special For You</p>
       </div>
-      <p class="chu-nghe-thuat">Special For You</p>
     </section>
 
-    <!-- Thanh điều khiển 13 nút hiệu ứng -->
-    <div class="thanh-nut" role="group" aria-label="Chọn hiệu ứng ảnh">
-      <button type="button" class="nut active" data-effect="eff-gray">Gray</button>
-      <button type="button" class="nut" data-effect="eff-xray">Xray</button>
-      <button type="button" class="nut" data-effect="eff-invert">Invert</button>
-      <button type="button" class="nut" data-effect="eff-fliph">FlipH</button>
-      <button type="button" class="nut" data-effect="eff-flipv">FlipV</button>
-      <button type="button" class="nut" data-effect="eff-glow">Glow</button>
-      <button type="button" class="nut" data-effect="eff-shadow">Shadow</button>
-      <button type="button" class="nut" data-effect="eff-bold-shadow">Bold Shadow</button>
-      <button type="button" class="nut" data-effect="eff-dropshadow">DropShadow</button>
-      <button type="button" class="nut" data-effect="eff-blur">Blur</button>
-      <button type="button" class="nut" data-effect="eff-wave">Wave</button>
-      <button type="button" class="nut" data-effect="eff-mask">Mask</button>
-      <button type="button" class="nut" data-effect="eff-alpha">Alpha</button>
-    </div>
+    <nav class="thanh-nut" aria-label="Bảng điều khiển 13 hiệu ứng">
+      <button type="button" class="nut-hieu-ung active" data-effect="effect-gray">Gray</button>
+      <button type="button" class="nut-hieu-ung" data-effect="effect-xray">Xray</button>
+      <button type="button" class="nut-hieu-ung" data-effect="effect-invert">Invert</button>
+      <button type="button" class="nut-hieu-ung" data-effect="effect-fliph">FlipH</button>
+      <button type="button" class="nut-hieu-ung" data-effect="effect-flipv">FlipV</button>
+      <button type="button" class="nut-hieu-ung" data-effect="effect-glow">Glow</button>
+      <button type="button" class="nut-hieu-ung" data-effect="effect-shadow">Shadow</button>
+      <button type="button" class="nut-hieu-ung" data-effect="effect-bold-shadow">Bold Shadow</button>
+      <button type="button" class="nut-hieu-ung" data-effect="effect-drop-shadow">DropShadow</button>
+      <button type="button" class="nut-hieu-ung" data-effect="effect-blur">Blur</button>
+      <button type="button" class="nut-hieu-ung" data-effect="effect-wave">Wave</button>
+      <button type="button" class="nut-hieu-ung" data-effect="effect-mask">Mask</button>
+      <button type="button" class="nut-hieu-ung" data-effect="effect-alpha">Alpha</button>
+    </nav>
   </main>
 
   <script>
-    const anhHoaHong = document.getElementById("anh-hoa-hong");
-    const cacNut = document.querySelectorAll(".thanh-nut .nut");
+    const buttons = document.querySelectorAll(".nut-hieu-ung");
+    const image = document.getElementById("anh-mau");
+    const effectClasses = Array.from(buttons, (btn) => btn.dataset.effect);
 
-    cacNut.forEach(function (nut) {
-      nut.addEventListener("click", function () {
-        cacNut.forEach(function (item) {
-          item.classList.remove("active");
-        });
-        nut.classList.add("active");
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        buttons.forEach((btn) => btn.classList.remove("active"));
+        button.classList.add("active");
 
-        const tenHieuUng = nut.getAttribute("data-effect");
-        anhHoaHong.className = "anh-hieu-ung " + tenHieuUng;
+        image.classList.remove(...effectClasses);
+        image.classList.add(button.dataset.effect);
       });
     });
   </script>
-<article class="pricing-card">
-        <h2 class="plan-name">Cơ bản</h2>
-        <p class="plan-desc">Dành cho cá nhân và sinh viên mới bắt đầu.</p>
-        <div class="plan-price">
-          <span class="amount">99.000đ</span>
-          <span class="period">/tháng</span>
-        </div>
 </body>
 </html>
