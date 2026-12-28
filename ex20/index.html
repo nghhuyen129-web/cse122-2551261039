@@ -62,13 +62,11 @@
 
     cacNut.forEach(function (nut) {
       nut.addEventListener("click", function () {
-        // Cập nhật trạng thái nút đang chọn (sáng màu xanh #0d6efd)
         cacNut.forEach(function (item) {
           item.classList.remove("active");
         });
         nut.classList.add("active");
 
-        // Áp dụng class hiệu ứng tương ứng lên ảnh
         const tenHieuUng = nut.getAttribute("data-effect");
         anhHoaHong.className = "anh-hieu-ung " + tenHieuUng;
       });
