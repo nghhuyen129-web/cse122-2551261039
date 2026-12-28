@@ -16,3 +16,9 @@ function applyTheme(theme) {
 
 const savedTheme = localStorage.getItem("theme") || "light";
 applyTheme(savedTheme);
+themeToggleBtn.addEventListener("click", () => {
+  const currentTheme = htmlElement.getAttribute("data-theme");
+  const nextTheme = currentTheme === "dark" ? "light" : "dark";
+  applyTheme(nextTheme);
+  localStorage.setItem("theme", nextTheme);
+});
