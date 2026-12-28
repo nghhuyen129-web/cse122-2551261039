@@ -75,3 +75,21 @@ body {
     grid-template-columns: 1fr;
     gap: 18px;
   }
+.cot-anh img {
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 20px 12px;
+  }
+
+  .cot-noi-dung h1 {
+    font-size: 23px;
+  }
+
+  .khung-noi-dung {
+    padding: 14px;
+  }
+}
