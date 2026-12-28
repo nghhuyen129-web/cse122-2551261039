@@ -4,7 +4,50 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Biểu mẫu đăng ký tài khoản có kiểm tra dữ liệu phía trình duyệt bằng JavaScript.">
-  <title>Đăng ký tài khoản - Bài 17</title>
+  <title>Đăng ký tài<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng ký tài khoản</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <form class="the-dk" id="registerForm" novalidate>
+    <h1>Đăng ký tài khoản</h1>
+    <p class="mo-ta">Dữ liệu được kiểm tra bằng JavaScript trước khi gửi.</p>
+
+    <div class="nhom">
+      <label for="fullname">Họ và tên</label>
+      <input type="text" id="fullname" name="fullname" placeholder="Nguyễn Văn An" />
+      <div class="tb" id="tb-fullname"></div>
+    </div>
+
+    <div class="nhom">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="an.nv@tlu.edu.vn" />
+      <div class="tb" id="tb-email"></div>
+    </div>
+
+    <div class="nhom">
+      <label for="password">Mật khẩu</label>
+      <input type="password" id="password" name="password" placeholder="Tối thiểu 6 ký tự" />
+      <div class="tb" id="tb-password"></div>
+    </div>
+
+    <div class="nhom">
+      <label for="confirmPassword">Xác nhận mật khẩu</label>
+      <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Nhập lại mật khẩu" />
+      <div class="tb" id="tb-confirmPassword"></div>
+    </div>
+
+    <button type="submit">Đăng ký</button>
+    <div class="tb-tong" id="tb-tong"></div>
+  </form>
+
+  <script src="js/script.js"></script>
+</body>
+</html> khoản - Bài 17</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
