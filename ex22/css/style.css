@@ -21,3 +21,17 @@
   --accent-hover: #60a5fa;
   --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.4);
 }
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
