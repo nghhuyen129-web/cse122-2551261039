@@ -142,7 +142,7 @@ body {
 }
 
 .eff-bold-shadow {
-  filter: drop-shadow(10px 10px 0px rgba(0, 0, 0, 0.9));
+  filter: drop-shadow(10px 10px 0px rgba(0, 0, 0, 0.95));
 }
 
 .eff-dropshadow {
@@ -163,5 +163,5 @@ body {
 }
 
 .eff-alpha {
-  filter: opacity(0.45);
+  filter: opacity(0.4);
 }
